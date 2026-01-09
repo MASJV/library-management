@@ -33,6 +33,6 @@ public class AuthorController {
     @DeleteMapping("/{id}")
     public ResponseEntity<String> delete(@PathVariable("id") Long id) {
         authorService.delete(id);
-        return ResponseEntity.ok("Successfully deleted author");
+        return ResponseEntity.ok("Successfully deleted author with id:" + id);
     }
 }

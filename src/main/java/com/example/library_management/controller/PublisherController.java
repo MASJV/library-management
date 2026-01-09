@@ -8,6 +8,8 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 @RestController
 @RequestMapping("/api/v1/publisher")
 @RequiredArgsConstructor
@@ -25,18 +27,20 @@ public class PublisherController {
         return ResponseEntity.ok(publisherService.get(id));
     }
 
+    @GetMapping
+    public ResponseEntity<List<Publisher>> getAll() {
+        return ResponseEntity.ok(publisherService.getAll());
+    }
+
     @PatchMapping("/{id}")
     public ResponseEntity<Publisher> update(@PathVariable Long id, @RequestBody UpdatePublisherRequestDto updatePublisherRequestDto) {
-//        if(dto.getName() != null) {
-//            publisher.setName(dto.getName());
-//        }
         return ResponseEntity.ok(publisherService.update(id, updatePublisherRequestDto));
     }
 
     @DeleteMapping("/{id}")
     public ResponseEntity<String> delete(@PathVariable("id") Long id) {
         publisherService.delete(id);
-        return ResponseEntity.ok("Successfully deleted publisher");
+        return ResponseEntity.ok("Successfully deleted publisher with id:" + id);
     }
 
 

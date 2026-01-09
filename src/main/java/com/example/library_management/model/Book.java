@@ -1,11 +1,17 @@
 package com.example.library_management.model;
 
 import jakarta.persistence.*;
+import lombok.*;
 
 import java.util.HashSet;
 import java.util.Set;
 
 @Entity
+@Builder
+@Data
+@AllArgsConstructor
+@NoArgsConstructor
+
 @Table(indexes = {
         @Index(name = "isbn_index", columnList =  "isbn")
 })

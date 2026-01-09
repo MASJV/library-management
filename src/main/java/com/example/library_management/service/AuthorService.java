@@ -1,9 +1,9 @@
 package com.example.library_management.service;
 
+import com.example.library_management.exception.AuthorNotFoundException;
 import com.example.library_management.model.Author;
 import com.example.library_management.model.dto.CreateAuthorRequestDto;
 import com.example.library_management.model.dto.UpdateAuthorRequestDto;
-import com.example.library_management.model.dto.UpdatePublisherRequestDto;
 import com.example.library_management.repository.AuthorRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -25,16 +25,18 @@ public class AuthorService {
     }
 
     public Author get(Long id) {
-        return authorRepository.findById(id).orElseThrow(() -> new RuntimeException("Not found"));
+        return authorRepository.findById(id).orElseThrow(() -> new AuthorNotFoundException(id));
     }
 
     public Author update(Long id, UpdateAuthorRequestDto updateAuthorRequestDto) {
-        final Author author = authorRepository.findById(id).orElseThrow(() -> new RuntimeException("Not found"));
+        final Author author = authorRepository.findById(id).orElseThrow(() -> new AuthorNotFoundException(id));
         author.setName(updateAuthorRequestDto.getName());
         return authorRepository.save(author);
     }
 
     public void delete(Long id) {
-        authorRepository.deleteById(id);
+        Author author = authorRepository.findById(id)
+                .orElseThrow(() -> new AuthorNotFoundException(id));
+        authorRepository.delete(author);
     }
 }

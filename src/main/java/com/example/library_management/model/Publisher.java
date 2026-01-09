@@ -11,6 +11,7 @@ import java.util.Set;
 @Data
 @AllArgsConstructor
 @NoArgsConstructor
+
 public class Publisher {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
