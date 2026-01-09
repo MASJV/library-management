@@ -11,6 +11,6 @@ public interface PublisherRepository extends JpaRepository<Publisher, Long> {
 //    Publisher findByEmail(@Param("emailId") String email);
 
     @Query("Select p FROM Publisher p WHERE p.name = :name")
-    Publisher findByName(@Param("name") String name);
+    Publisher findByName(@Param("name") String name); // not needed as JPA already has one??
 
 }
